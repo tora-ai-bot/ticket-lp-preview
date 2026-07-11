@@ -1,0 +1,2168 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speed Star | スピードスター</title>
+    <meta name="description" content="スピードスターは、全国百貨店共通商品券の無料査定をLINEで相談できる買取サービスです。金額を見てから契約へ進めます。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="icon" href="./static/favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" href="./static/apple-touch-icon.png">
+    
+    
+<style>
+:root {
+    /* ▼ サービス毎に書き換え ▼ */
+    --brand-primary: #08A63F;        /* LINE CTA・主要アクション */
+    --brand-primary-light: #BAEFC8;  /* アクセント薄色（罫線・背景） */
+    --brand-primary-bg: #ECFFF1;     /* アクセント背景 */
+    --brand-dark: #10233F;           /* ヒーロー・フッター */
+    --brand-deep: #183052;           /* 濃色アクセント */
+    --brand-blue: #10233F;           /* 既存構造CSS用 */
+    --brand-ink: #10233F;            /* 本文見出し */
+    --brand-red: #B22132;            /* Speed Starの動き・応募感 */
+    --brand-accent: #D1A111;         /* Speed Starの星色 */
+    --brand-gold: #F1C65E;           /* 強調 */
+    --brand-gold-dark: #9B7110;      /* 補助ラベル */
+    --brand-yellow: #F7D35C;         /* ヒーロー強調 */
+    --soft-bg: #FBF4E6;              /* 明るい背景 */
+    --danger: #B22132;               /* 金額系アクセント */
+    /* ▲ サービス毎に書き換え ▲ */
+
+    /* 基本トーン（通常はそのままで良い） */
+    --white: #ffffff;
+    --black: #10233F;
+    --gray: #5F6772;
+    --gray-light: #E4D7C3;
+    --gray-bg: #FBF4E6;
+    --paper: #FFF7E8;
+    --surface: #FFFDF8;
+    --line: #E3D4BD;
+    --line-strong: #CDBA9C;
+}
+</style>
+    
+    <style>
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior:smooth; }
+        body { font-family:'Noto Sans JP',system-ui,sans-serif; color:var(--black); background:var(--white); -webkit-font-smoothing:antialiased; overflow-x:hidden; line-height:1.7; }
+
+        /* ===== Layout ===== */
+        .container { max-width:1160px; margin:0 auto; padding:0 24px; }
+        @media(min-width:768px) { .container { padding:0 40px; } }
+
+        /* ===== Nav ===== */
+        nav {
+            position:fixed; top:0; left:0; right:0; z-index:100;
+            background:rgba(255,250,241,0.94);
+            backdrop-filter:blur(12px);
+            -webkit-backdrop-filter:blur(12px);
+            border-bottom:1px solid rgba(16,35,63,0.08);
+            height:64px;
+        }
+        .nav-inner { max-width:1160px; margin:0 auto; padding:0 24px; height:100%; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+        .nav-logo { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--black); }
+        .nav-links { display:none; align-items:center; gap:30px; margin-left:auto; }
+        .nav-links a {
+            color:var(--brand-ink);
+            font-size:14px;
+            font-weight:800;
+            text-decoration:none;
+            white-space:nowrap;
+        }
+        .nav-links a:hover { color:var(--brand-blue); }
+        .nav-cta {
+            display:none; padding:10px 24px;
+            background:var(--brand-primary); color:var(--white);
+            border:none; border-radius:8px;
+            font-weight:900; font-size:14px;
+            text-decoration:none; cursor:pointer;
+        }
+        .nav-cta:hover { opacity:0.9; }
+        @media(min-width:640px) { .nav-cta { display:inline-flex; align-items:center; gap:8px; } }
+        @media(min-width:900px) { .nav-links { display:flex; } }
+
+        /* ===== Footer ===== */
+        footer {
+            padding:24px 0;
+            background:var(--brand-dark);
+            border-top:1px solid rgba(255,255,255,0.05);
+        }
+        .footer-inner { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+        .footer-logo { display:flex; align-items:center; gap:8px; }
+        .footer-links { display:flex; gap:20px; }
+        .footer-links a { font-size:12px; color:rgba(255,255,255,0.35); text-decoration:none; transition:color 0.2s; }
+        .footer-links a:hover { color:var(--white); }
+
+        /* ===== Mobile CTA ===== */
+        .mob-cta {
+            position:fixed; bottom:0; left:0; right:0; z-index:50;
+            background:rgba(255,250,241,0.96);
+            backdrop-filter:blur(12px);
+            -webkit-backdrop-filter:blur(12px);
+            border-top:1px solid var(--gray-light);
+            padding:10px 16px;
+            display:none;
+        }
+        @media(max-width:768px) { .mob-cta{display:block;} body{padding-bottom:72px;} }
+        .mob-cta a {
+            display:flex; align-items:center; justify-content:center; gap:10px;
+            background:var(--brand-primary);
+            color:var(--white); font-weight:800; font-size:15px;
+            padding:14px; border-radius:8px;
+            text-decoration:none;
+        }
+    </style>
+</head>
+<body>
+
+
+
+<nav>
+    <div class="nav-inner">
+        <a href="/" class="nav-logo" style="gap:10px;">
+            <img src="./static/logo-design-a.png" alt="スピードスター" style="width:clamp(166px,24vw,236px);height:44px;object-fit:contain;">
+        </a>
+        <div class="nav-links" aria-label="ページ内ナビゲーション">
+            <a href="/#items">買取商品</a>
+            <a href="/#flow">買取の流れ</a>
+            <a href="/#faq">よくある質問</a>
+        </div>
+        <a href="https://liff.line.me/2010619666-rG02wElD" class="nav-cta">
+            LINEで無料査定
+        </a>
+    </div>
+</nav>
+
+
+
+
+
+<style>
+    .lp-shell {
+        position: relative;
+        overflow: hidden;
+        max-width: 1180px;
+        margin: 0 auto;
+        background:
+            linear-gradient(90deg, rgba(16,35,63,0.08) 0 1px, transparent 1px calc(100% - 1px), rgba(16,35,63,0.08) calc(100% - 1px)),
+            linear-gradient(180deg, #fffaf1 0%, #fbf2df 54%, #f5ead4 100%);
+        color: var(--brand-ink);
+        isolation: isolate;
+        box-shadow: 0 0 0 1px rgba(16,35,63,0.08), 0 28px 90px rgba(42,35,25,0.16);
+    }
+    .lp-shell::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: 120px -12vw 0 auto;
+        width: min(42vw, 500px);
+        background:
+            linear-gradient(180deg, rgba(229,211,169,0.38), rgba(255,250,241,0));
+        clip-path: polygon(44% 0, 100% 0, 62% 100%, 6% 100%);
+        opacity: 0.34;
+        pointer-events: none;
+    }
+    .lp-shell::after {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: auto 0 0;
+        height: 28%;
+        background: linear-gradient(180deg, transparent, rgba(16,35,63,0.05));
+        pointer-events: none;
+    }
+    body footer {
+        background: #f5ead4;
+        border-top: 1px solid rgba(16,35,63,0.08);
+    }
+    body .footer-links a {
+        color: rgba(16,35,63,0.48);
+    }
+    body .footer-links a:hover {
+        color: var(--brand-ink);
+    }
+
+    .poster-section {
+        position: relative;
+        padding: 78px 0;
+    }
+    .poster-section.tight { padding-top: 56px; }
+    .section-head {
+        max-width: 760px;
+        margin: 0 auto 38px;
+        text-align: center;
+    }
+    .section-kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        color: #9a7425;
+        font-size: 12px;
+        font-weight: 900;
+        letter-spacing: 0.1em;
+        margin-bottom: 12px;
+    }
+    .section-kicker::before,
+    .section-kicker::after {
+        content: "";
+        width: 34px;
+        height: 1px;
+        background: currentColor;
+        opacity: 0.45;
+    }
+    .section-head h2 {
+        color: var(--brand-ink);
+        font-size: clamp(30px, 4.4vw, 48px);
+        font-weight: 900;
+        line-height: 1.28;
+    }
+    .section-head p {
+        margin-top: 14px;
+        color: var(--gray);
+        font-size: 15px;
+        line-height: 1.95;
+    }
+    .section-head.light h2,
+    .section-head.light .section-kicker { color: var(--white); }
+    .section-head.light p { color: rgba(255,255,255,0.76); }
+
+    .button-primary,
+    .button-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 58px;
+        padding: 0 30px;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 900;
+        text-decoration: none;
+        transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+    .button-primary {
+        color: var(--white);
+        background: linear-gradient(180deg, #12b84b 0%, #079837 100%);
+        box-shadow: 0 18px 30px rgba(7,110,44,0.25);
+    }
+    .button-primary::before {
+        display: none;
+    }
+    .button-primary::after {
+        content: "";
+        width: 10px;
+        height: 10px;
+        margin-left: 18px;
+        border-top: 3px solid currentColor;
+        border-right: 3px solid currentColor;
+        transform: rotate(45deg);
+    }
+    .button-secondary {
+        color: var(--brand-ink);
+        background: rgba(255,255,255,0.72);
+        border: 1px solid rgba(16,35,63,0.22);
+    }
+    .button-primary:hover,
+    .button-secondary:hover { transform: translateY(-2px); }
+
+    .hero {
+        min-height: auto;
+        padding: 88px 0 62px;
+        color: var(--brand-ink);
+        background:
+            linear-gradient(180deg, rgba(255,250,241,0.9), rgba(252,242,220,0.96));
+    }
+    .hero::before {
+        display: none;
+    }
+    .hero::after {
+        display: none;
+    }
+    .hero-poster {
+        position: relative;
+        z-index: 1;
+        max-width: 980px;
+        min-height: 560px;
+        margin: 0 auto;
+        padding: 68px 24px 58px;
+        color: var(--brand-ink);
+        overflow: visible;
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+    }
+    .hero-poster::before {
+        content: "";
+        position: absolute;
+        z-index: 0;
+        left: 50%;
+        top: 78px;
+        width: min(84vw, 860px);
+        height: 360px;
+        background:
+            linear-gradient(108deg, transparent 0 8%, rgba(241,198,94,0.24) 9% 28%, transparent 29% 100%),
+            linear-gradient(108deg, transparent 0 23%, rgba(198,149,49,0.16) 24% 56%, transparent 57% 100%),
+            radial-gradient(ellipse at 58% 42%, rgba(241,198,94,0.24), transparent 62%);
+        clip-path: polygon(7% 48%, 45% 8%, 100% 0, 91% 18%, 48% 30%, 15% 78%, 0 74%);
+        filter: drop-shadow(0 24px 30px rgba(154,116,37,0.08));
+        transform: translateX(-50%) rotate(-3deg);
+        pointer-events: none;
+    }
+    .hero-poster::after {
+        content: "";
+        position: absolute;
+        z-index: 0;
+        left: 50%;
+        top: 178px;
+        width: min(88vw, 880px);
+        height: 182px;
+        background:
+            linear-gradient(103deg, rgba(255,250,241,0) 0 18%, rgba(255,255,255,0.56) 19% 43%, rgba(229,211,169,0.2) 44% 66%, rgba(255,250,241,0) 67%),
+            linear-gradient(103deg, transparent 0 42%, rgba(16,35,63,0.045) 43% 51%, transparent 52%);
+        clip-path: polygon(0 36%, 76% 6%, 100% 20%, 27% 70%, 0 58%);
+        transform: translateX(-50%) rotate(-5deg);
+        pointer-events: none;
+    }
+    .hero-mast {
+        position: absolute;
+        top: 16px;
+        left: 24px;
+        right: 24px;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        min-height: 34px;
+        padding: 0 0 12px;
+        border-bottom: 1px solid rgba(16,35,63,0.1);
+        color: rgba(16,35,63,0.78);
+        font-size: 13px;
+        font-weight: 900;
+        letter-spacing: 0.06em;
+    }
+    .hero-mast::before {
+        display: none;
+    }
+    .hero-mast span:last-child {
+        color: rgba(16,35,63,0.66);
+        text-align: right;
+    }
+    .hero-center {
+        position: relative;
+        z-index: 2;
+        max-width: 920px;
+        margin: 0 auto;
+        text-align: center;
+    }
+    .hero-center::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        left: 50%;
+        top: 8px;
+        width: min(72vw, 760px);
+        height: 260px;
+        border: 0;
+        border-top: 14px solid rgba(241,198,94,0.32);
+        border-left: 7px solid rgba(241,198,94,0.28);
+        border-right-color: transparent;
+        border-bottom-color: transparent;
+        border-radius: 58% 42% 46% 54%;
+        transform: translateX(-50%) rotate(-10deg);
+        pointer-events: none;
+    }
+    .hero-center::after {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        left: 51%;
+        top: 128px;
+        width: min(72vw, 700px);
+        height: 190px;
+        border-top: 1px solid rgba(198,149,49,0.2);
+        border-radius: 50%;
+        transform: translateX(-50%) rotate(2deg);
+        pointer-events: none;
+    }
+    .hero h1 {
+        position: relative;
+        color: var(--brand-ink);
+        font-size: clamp(58px, 8.6vw, 116px);
+        font-weight: 900;
+        line-height: 0.95;
+    }
+    .hero h1::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        left: 50%;
+        top: 50%;
+        width: min(78vw, 760px);
+        height: 0.64em;
+        border-radius: 999px;
+        background: linear-gradient(90deg, transparent, rgba(241,198,94,0.28) 22%, rgba(241,198,94,0.1) 72%, transparent);
+        transform: translate(-50%, -38%) skewX(-14deg) rotate(-3deg);
+    }
+    .hero h1::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: -18px;
+        width: min(42vw, 320px);
+        height: 8px;
+        background: linear-gradient(90deg, transparent, rgba(198,149,49,0.48), transparent);
+        transform: translateX(-50%) rotate(-2deg);
+    }
+    .hero h1 > strong {
+        display: block;
+        color: var(--brand-gold);
+        font-weight: 900;
+    }
+    .hero h1 > span {
+        display: block;
+        color: var(--brand-ink);
+    }
+    .hero-period {
+        display: inline-block;
+        margin-left: 0.01em;
+        color: currentColor;
+        font-size: 0.72em;
+        line-height: 1;
+        transform: translateY(0.05em);
+    }
+    .hero-lead {
+        max-width: 680px;
+        margin: 34px auto 0;
+        color: var(--brand-ink);
+        font-size: clamp(18px, 2vw, 24px);
+        font-weight: 900;
+        line-height: 1.72;
+    }
+    .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 0;
+    }
+    .hero-actions .button-primary {
+        min-width: min(100%, 340px);
+    }
+    .hero-target {
+        position: relative;
+        z-index: 2;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 0;
+        margin: 22px auto 0;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: rgba(16,35,63,0.74);
+        font-size: 13px;
+        font-weight: 900;
+        letter-spacing: 0.04em;
+        box-shadow: none;
+    }
+    .hero-target::before {
+        display: none;
+    }
+    .hero-target span {
+        color: #9a7425;
+        font-size: 12px;
+    }
+    .hero-journey {
+        position: relative;
+        z-index: 2;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        max-width: 520px;
+        margin: 20px auto 0;
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+    }
+    .hero-journey::before {
+        content: "";
+        position: absolute;
+        left: 14%;
+        right: 14%;
+        top: 50%;
+        height: 1px;
+        background: linear-gradient(90deg, rgba(241,198,94,0.08), rgba(198,149,49,0.76), rgba(8,166,63,0.58));
+        transform: translateY(-50%);
+        pointer-events: none;
+    }
+    .hero-journey span {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        place-items: center;
+        min-height: 34px;
+        color: rgba(16,35,63,0.66);
+        font-size: 12px;
+        font-weight: 900;
+        letter-spacing: 0.04em;
+    }
+    .hero-journey span::before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        margin-bottom: 4px;
+        border-radius: 50%;
+        background: var(--brand-gold);
+        box-shadow: 0 0 0 7px #fffaf1;
+    }
+    .hero-journey span:last-child::before {
+        background: var(--brand-primary);
+    }
+    .hero-decision-ticket {
+        position: relative;
+        max-width: 600px;
+        margin: 26px auto 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+    }
+    .hero-decision-ticket > * {
+        position: relative;
+        z-index: 1;
+    }
+    .hero-decision-ticket::before,
+    .hero-decision-ticket::after {
+        display: none;
+    }
+    .hero-decision-ticket::before { left: -18px; }
+    .hero-decision-ticket::after { right: -18px; }
+    .hero-reassure {
+        margin: 0;
+        color: var(--brand-ink);
+        font-size: 16px;
+        font-weight: 900;
+        line-height: 1.6;
+        text-align: center;
+    }
+    .hero-note {
+        max-width: 640px;
+        margin: 14px auto 0;
+        color: rgba(16,35,63,0.58);
+        font-size: 12px;
+        line-height: 1.8;
+        text-align: center;
+    }
+    .hero-asset-probe { display: none; }
+
+    .intro-track {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        max-width: 1080px;
+        margin: 0 auto;
+        border-left: 0;
+        background: transparent;
+        box-shadow: none;
+    }
+    .intro-track::before {
+        display: none;
+    }
+    .intro-stop {
+        position: relative;
+        min-height: 186px;
+        padding: 32px 28px 34px;
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+    }
+    .intro-stop:last-child { border-bottom: 0; }
+    .intro-stop::before {
+        display: none;
+    }
+    .intro-stop:last-child::before {
+        display: none;
+    }
+    .intro-stop small {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        color: #9a7425;
+        font-size: 12px;
+        font-weight: 900;
+        letter-spacing: 0.04em;
+        margin-bottom: 10px;
+    }
+    .intro-stop small::before {
+        content: "";
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--brand-gold);
+        box-shadow: 0 0 0 5px rgba(241,198,94,0.12);
+    }
+    .intro-stop h3 {
+        position: relative;
+        color: var(--brand-ink);
+        font-size: clamp(22px, 3vw, 34px);
+        font-weight: 900;
+        line-height: 1.25;
+        padding-bottom: 16px;
+    }
+    .intro-stop h3::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 72px;
+        height: 2px;
+        background: linear-gradient(90deg, rgba(198,149,49,0.72), rgba(8,166,63,0.22));
+    }
+    .intro-stop p {
+        max-width: 620px;
+        margin-top: 10px;
+        color: var(--gray);
+        font-size: 14px;
+        line-height: 1.9;
+    }
+
+    .voucher-board {
+        position: relative;
+        max-width: 1060px;
+        min-height: 430px;
+        margin: 0 auto;
+    }
+    .voucher-card {
+        position: absolute;
+        width: min(48%, 470px);
+        min-height: 190px;
+        padding: 34px 34px 42px;
+        background: #fffaf1;
+        border: 1px solid rgba(16,35,63,0.17);
+        box-shadow: 0 26px 64px rgba(91,72,42,0.14);
+    }
+    .voucher-card::before,
+    .voucher-card::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: #fbf4e6;
+        transform: translateY(-50%);
+    }
+    .voucher-card::before { left: -17px; }
+    .voucher-card::after { right: -17px; }
+    .voucher-card:nth-child(1) { left: 6%; top: 0; transform: rotate(-3deg); z-index: 3; }
+    .voucher-card:nth-child(2) { right: 7%; top: 74px; transform: rotate(2deg); z-index: 2; }
+    .voucher-card:nth-child(3) { left: 24%; top: 214px; transform: rotate(-1deg); z-index: 4; }
+    .voucher-card b {
+        display: block;
+        color: var(--brand-ink);
+        font-size: clamp(24px, 3vw, 36px);
+        font-weight: 900;
+        line-height: 1.24;
+    }
+    .voucher-card span {
+        display: block;
+        margin-top: 14px;
+        color: var(--gray);
+        font-size: 14px;
+        line-height: 1.85;
+    }
+    .voucher-card em {
+        position: absolute;
+        left: 34px;
+        bottom: 20px;
+        color: rgba(154,116,37,0.82);
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 900;
+        letter-spacing: 0.04em;
+    }
+    .voucher-caption {
+        position: absolute;
+        right: 2%;
+        bottom: 8px;
+        max-width: 260px;
+        color: var(--gray);
+        font-size: 13px;
+        font-weight: 800;
+        line-height: 1.8;
+    }
+
+    .counter-window {
+        max-width: 1060px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+        background: #10233f;
+        box-shadow: 0 32px 84px rgba(16,35,63,0.22);
+    }
+    .counter-panel {
+        padding: 42px;
+        color: var(--white);
+        border-right: 1px solid rgba(255,255,255,0.14);
+    }
+    .counter-panel h3,
+    .ticket-output h3 {
+        font-size: 24px;
+        font-weight: 900;
+        line-height: 1.35;
+    }
+    .counter-group + .counter-group { margin-top: 28px; }
+    .counter-group h4 {
+        color: rgba(255,255,255,0.62);
+        font-size: 12px;
+        font-weight: 900;
+        letter-spacing: 0.04em;
+        margin-bottom: 12px;
+    }
+    .counter-panel .chip {
+        min-height: 42px;
+        padding: 0 15px;
+        border: 1px solid rgba(255,255,255,0.28);
+        border-radius: 0;
+        background: transparent;
+        color: rgba(255,255,255,0.86);
+    }
+    .counter-panel .chip.is-active {
+        border-color: var(--brand-gold);
+        background: var(--brand-gold);
+        color: var(--brand-ink);
+    }
+    .ticket-output {
+        position: relative;
+        padding: 42px;
+        background: #fffaf1;
+    }
+    .ticket-output::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: -10px;
+        width: 20px;
+        background: radial-gradient(circle, #10233f 0 7px, transparent 8px) repeat-y;
+        background-size: 20px 28px;
+    }
+    .output-slip {
+        margin-top: 22px;
+        min-height: 250px;
+        padding: 30px;
+        border: 1px solid rgba(16,35,63,0.16);
+        background:
+            linear-gradient(transparent 0 31px, rgba(16,35,63,0.08) 32px),
+            #ffffff;
+        background-size: 100% 33px;
+        box-shadow: 0 16px 34px rgba(16,35,63,0.07);
+    }
+    .output-slip small {
+        display: block;
+        color: #9a7425;
+        font-size: 12px;
+        font-weight: 900;
+        letter-spacing: 0.04em;
+    }
+    .ticket-output p {
+        margin-top: 18px;
+        color: var(--gray);
+        font-size: 13px;
+        line-height: 1.85;
+    }
+    .ticket-output .button-primary { margin-top: 22px; }
+
+    .route-map {
+        position: relative;
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 24px 0 12px;
+    }
+    .route-map::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 0;
+        bottom: 0;
+        width: 10px;
+        background: linear-gradient(180deg, var(--brand-gold), var(--brand-red), var(--brand-dark));
+        transform: translateX(-50%);
+    }
+    .map-stop {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1fr 92px 1fr;
+        align-items: center;
+        min-height: 150px;
+    }
+    .map-stop b {
+        display: grid;
+        place-items: center;
+        justify-self: center;
+        width: 76px;
+        height: 76px;
+        border: 8px solid #fbf4e6;
+        border-radius: 50%;
+        background: var(--brand-dark);
+        color: var(--brand-gold);
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 20px;
+        font-weight: 900;
+        z-index: 1;
+    }
+    .map-note {
+        padding: 24px 26px;
+        background: rgba(255,250,241,0.84);
+        box-shadow: 0 16px 40px rgba(91,72,42,0.09);
+    }
+    .map-stop:nth-child(odd) .map-note { grid-column: 1; text-align: right; }
+    .map-stop:nth-child(odd) b { grid-column: 2; }
+    .map-stop:nth-child(even) b { grid-column: 2; }
+    .map-stop:nth-child(even) .map-note { grid-column: 3; }
+    .map-note h3 {
+        color: var(--brand-ink);
+        font-size: 24px;
+        font-weight: 900;
+        line-height: 1.35;
+    }
+    .map-note p {
+        margin-top: 8px;
+        color: var(--gray);
+        font-size: 14px;
+        line-height: 1.85;
+    }
+
+    .notice-wall {
+        max-width: 1060px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 24px;
+        align-items: stretch;
+    }
+    .notice-stack {
+        position: relative;
+        min-height: 500px;
+    }
+    .notice {
+        position: absolute;
+        width: min(78%, 560px);
+        padding: 28px 30px;
+        background: rgba(255,255,255,0.88);
+        border: 1px solid rgba(16,35,63,0.14);
+        box-shadow: 0 22px 54px rgba(91,72,42,0.12);
+    }
+    .notice:nth-child(1) { left: 0; top: 0; transform: rotate(-2deg); }
+    .notice:nth-child(2) { right: 0; top: 142px; transform: rotate(2deg); }
+    .notice:nth-child(3) { left: 8%; top: 294px; transform: rotate(-1deg); }
+    .notice b {
+        display: block;
+        color: var(--brand-ink);
+        font-size: 21px;
+        font-weight: 900;
+    }
+    .notice span {
+        display: block;
+        margin-top: 9px;
+        color: var(--gray);
+        font-size: 14px;
+        line-height: 1.85;
+    }
+    .operator-pass {
+        padding: 32px;
+        background: #10233f;
+        color: var(--white);
+        box-shadow: 0 26px 64px rgba(16,35,63,0.22);
+    }
+    .operator-pass h3 {
+        color: var(--white);
+        font-size: 26px;
+        font-weight: 900;
+    }
+    .operator-pass dl {
+        margin-top: 22px;
+        display: grid;
+        gap: 14px;
+    }
+    .operator-pass dt {
+        color: rgba(255,255,255,0.52);
+        font-size: 12px;
+        font-weight: 800;
+    }
+    .operator-pass dd {
+        color: rgba(255,255,255,0.96);
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 1.7;
+    }
+
+    .faq-stack {
+        position: relative;
+        max-width: 880px;
+        margin: 0 auto;
+        display: grid;
+        gap: 12px;
+    }
+    .faq-stack .faq-item {
+        background: #fffaf1;
+        transform-origin: center;
+    }
+    .faq-stack .faq-item:nth-child(odd) { transform: rotate(-0.7deg); }
+    .faq-stack .faq-item:nth-child(even) { transform: rotate(0.6deg); }
+
+    .scene-band {
+        display: grid;
+        gap: 18px;
+    }
+    @media (min-width: 820px) {
+        .scene-band { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .scene-card {
+        position: relative;
+        min-height: 240px;
+        padding: 30px 28px;
+        background: rgba(255,255,255,0.68);
+        border: 1px solid rgba(16,35,63,0.12);
+        box-shadow: 0 18px 46px rgba(91,72,42,0.11);
+    }
+    .scene-card::before {
+        content: "";
+        position: absolute;
+        inset: 14px;
+        border: 1px solid rgba(178,33,50,0.16);
+        pointer-events: none;
+    }
+    .scene-card small {
+        display: block;
+        color: var(--brand-red);
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 12px;
+        font-weight: 900;
+        margin-bottom: 18px;
+    }
+    .scene-card h3 {
+        color: var(--brand-ink);
+        font-size: 24px;
+        font-weight: 900;
+        line-height: 1.38;
+    }
+    .scene-card p {
+        margin-top: 12px;
+        color: var(--gray);
+        font-size: 14px;
+        line-height: 1.9;
+    }
+
+    .ticket-roll {
+        position: relative;
+        display: grid;
+        gap: 0;
+        max-width: 980px;
+        margin: 0 auto;
+        border: 1px solid rgba(16,35,63,0.16);
+        background: #fffaf1;
+        box-shadow: 0 24px 70px rgba(91,72,42,0.12);
+    }
+    @media (min-width: 820px) {
+        .ticket-roll { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .ticket-roll::before,
+    .ticket-roll::after {
+        content: "";
+        position: absolute;
+        left: -18px;
+        right: -18px;
+        height: 18px;
+        background: radial-gradient(circle, #fbf4e6 0 7px, transparent 8px) repeat-x;
+        background-size: 26px 18px;
+        pointer-events: none;
+    }
+    .ticket-roll::before { top: -9px; }
+    .ticket-roll::after { bottom: -9px; }
+    .ticket-item {
+        position: relative;
+        min-height: 208px;
+        padding: 30px 28px;
+        border-right: 1px dashed rgba(16,35,63,0.22);
+    }
+    .ticket-item:last-child { border-right: 0; }
+    .ticket-item b {
+        display: block;
+        color: var(--brand-ink);
+        font-size: 22px;
+        font-weight: 900;
+        line-height: 1.42;
+    }
+    .ticket-item span {
+        display: block;
+        margin-top: 12px;
+        color: var(--gray);
+        font-size: 14px;
+        line-height: 1.85;
+    }
+    .ticket-item em {
+        position: absolute;
+        left: 28px;
+        bottom: 24px;
+        color: rgba(178,33,50,0.72);
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 900;
+    }
+
+    .quick-board {
+        display: grid;
+        gap: 0;
+        max-width: 1040px;
+        margin: 0 auto;
+        border: 1px solid rgba(16,35,63,0.16);
+        background: rgba(255,250,241,0.9);
+        box-shadow: 0 26px 76px rgba(91,72,42,0.13);
+    }
+    @media (min-width: 900px) {
+        .quick-board { grid-template-columns: 0.95fr 1.05fr; }
+    }
+    .quick-controls {
+        padding: 34px;
+        border-bottom: 1px solid rgba(16,35,63,0.12);
+    }
+    @media (min-width: 900px) {
+        .quick-controls {
+            border-bottom: 0;
+            border-right: 1px solid rgba(16,35,63,0.12);
+        }
+    }
+    .quick-group + .quick-group { margin-top: 26px; }
+    .quick-group h3 {
+        color: var(--brand-ink);
+        font-size: 18px;
+        font-weight: 900;
+        line-height: 1.45;
+        margin-bottom: 12px;
+    }
+    .chip-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    .chip {
+        min-height: 42px;
+        padding: 0 15px;
+        border: 1px solid rgba(16,35,63,0.22);
+        border-radius: 999px;
+        background: rgba(255,255,255,0.76);
+        color: var(--brand-ink);
+        cursor: pointer;
+        font: inherit;
+        font-size: 13px;
+        font-weight: 800;
+    }
+    .chip.is-active {
+        border-color: var(--brand-red);
+        background: var(--brand-red);
+        color: var(--white);
+    }
+    .quick-note {
+        padding: 34px;
+        background:
+            linear-gradient(135deg, rgba(16,35,63,0.045), transparent 34%),
+            #fffdf8;
+    }
+    .note-paper {
+        min-height: 250px;
+        padding: 26px;
+        border: 1px solid rgba(16,35,63,0.16);
+        background:
+            linear-gradient(transparent 0 31px, rgba(16,35,63,0.08) 32px),
+            #ffffff;
+        background-size: 100% 33px;
+        box-shadow: 0 16px 34px rgba(16,35,63,0.07);
+    }
+    .note-paper small {
+        display: block;
+        color: var(--brand-red);
+        font-size: 12px;
+        font-weight: 900;
+    }
+    .line-draft {
+        margin-top: 16px;
+        color: var(--brand-ink);
+        font-size: 18px;
+        font-weight: 900;
+        line-height: 1.85;
+        white-space: pre-line;
+    }
+    .quick-note p {
+        margin-top: 18px;
+        color: var(--gray);
+        font-size: 13px;
+        line-height: 1.85;
+    }
+    .quick-note .button-primary { margin-top: 22px; }
+
+    .route-wrap {
+        position: relative;
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 18px 0;
+    }
+    .route-line {
+        position: absolute;
+        left: 42px;
+        top: 38px;
+        bottom: 38px;
+        width: 8px;
+        background: linear-gradient(180deg, var(--brand-gold), var(--brand-red), var(--brand-ink));
+    }
+    .route-step {
+        position: relative;
+        display: grid;
+        grid-template-columns: 84px minmax(0, 1fr);
+        gap: 22px;
+        align-items: center;
+        min-height: 148px;
+    }
+    .route-step + .route-step { margin-top: 22px; }
+    .route-num {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        place-items: center;
+        width: 84px;
+        height: 84px;
+        border: 8px solid #fbf4e6;
+        border-radius: 50%;
+        background: var(--brand-ink);
+        color: var(--brand-gold);
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 22px;
+        font-weight: 900;
+    }
+    .route-body {
+        padding: 28px 30px;
+        background: rgba(255,250,241,0.82);
+        border: 1px solid rgba(16,35,63,0.13);
+        box-shadow: 0 16px 42px rgba(91,72,42,0.09);
+    }
+    .route-body h3 {
+        color: var(--brand-ink);
+        font-size: 24px;
+        font-weight: 900;
+        line-height: 1.38;
+    }
+    .route-body p {
+        margin-top: 10px;
+        color: var(--gray);
+        font-size: 14px;
+        line-height: 1.85;
+    }
+
+    .trust-paper {
+        position: relative;
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 38px;
+        background: rgba(255,255,255,0.86);
+        border: 1px solid rgba(16,35,63,0.14);
+        box-shadow: 0 28px 82px rgba(91,72,42,0.13);
+    }
+    .trust-grid {
+        display: grid;
+        gap: 26px;
+    }
+    @media (min-width: 860px) {
+        .trust-grid { grid-template-columns: 1fr 0.95fr; }
+    }
+    .trust-list {
+        display: grid;
+        gap: 0;
+        border-top: 1px solid rgba(16,35,63,0.12);
+    }
+    .trust-row {
+        padding: 20px 0;
+        border-bottom: 1px solid rgba(16,35,63,0.12);
+    }
+    .trust-row b {
+        display: block;
+        color: var(--brand-ink);
+        font-size: 18px;
+        font-weight: 900;
+    }
+    .trust-row span {
+        display: block;
+        margin-top: 7px;
+        color: var(--gray);
+        font-size: 14px;
+        line-height: 1.85;
+    }
+    .operator-box {
+        padding: 26px;
+        background: #10233f;
+        color: var(--white);
+    }
+    .operator-box h3 {
+        color: var(--white);
+        font-size: 22px;
+        font-weight: 900;
+    }
+    .operator-list {
+        margin-top: 18px;
+        display: grid;
+        gap: 12px;
+    }
+    .operator-list div {
+        display: grid;
+        gap: 4px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid rgba(255,255,255,0.14);
+    }
+    .operator-list div:last-child { border-bottom: 0; padding-bottom: 0; }
+    .operator-list dt {
+        color: rgba(255,255,255,0.55);
+        font-size: 12px;
+        font-weight: 800;
+    }
+    .operator-list dd {
+        color: rgba(255,255,255,0.94);
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 1.7;
+    }
+
+    .faq-list {
+        display: grid;
+        gap: 10px;
+        max-width: 900px;
+        margin: 0 auto;
+    }
+    .faq-item {
+        border: 1px solid rgba(16,35,63,0.13);
+        background: rgba(255,250,241,0.88);
+        box-shadow: 0 14px 34px rgba(91,72,42,0.08);
+        overflow: hidden;
+    }
+    .faq-q {
+        width: 100%;
+        min-height: 68px;
+        padding: 18px 22px;
+        border: 0;
+        background: transparent;
+        color: var(--brand-ink);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        text-align: left;
+        font: inherit;
+        font-size: 15px;
+        font-weight: 900;
+    }
+    .faq-state {
+        flex: 0 0 auto;
+        color: var(--brand-red);
+        font-size: 12px;
+        font-weight: 900;
+    }
+    .faq-a {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.22s ease;
+    }
+    .faq-a.open { max-height: 340px; }
+    .faq-a-inner {
+        padding: 0 22px 22px;
+        color: var(--gray);
+        font-size: 14px;
+        line-height: 1.9;
+    }
+
+    .final-cta {
+        position: relative;
+        overflow: hidden;
+        padding: 92px 0 108px;
+        color: var(--brand-ink);
+        background:
+            linear-gradient(180deg, rgba(245,234,212,0.2), #fffaf1 42%, #f5ead4);
+    }
+    .final-cta::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 0;
+        width: min(80%, 900px);
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(16,35,63,0.18), transparent);
+        transform: translateX(-50%);
+    }
+    .final-cta-inner {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        gap: 26px;
+        align-items: center;
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 42px;
+        border: 1px solid rgba(16,35,63,0.12);
+        background: rgba(255,250,241,0.72);
+        box-shadow: 0 24px 60px rgba(91,72,42,0.1);
+    }
+    @media (min-width: 780px) {
+        .final-cta-inner { grid-template-columns: 1fr auto; }
+    }
+    .final-cta h2 {
+        color: var(--brand-ink);
+        font-size: clamp(32px, 4.8vw, 54px);
+        font-weight: 900;
+        line-height: 1.24;
+    }
+    .final-cta p {
+        margin-top: 14px;
+        color: rgba(16,35,63,0.62);
+        font-size: 15px;
+        line-height: 1.9;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: transform 0.22s ease;
+    }
+    .reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .reveal,
+        .button-primary,
+        .button-secondary {
+            opacity: 1;
+            transform: none;
+            transition: none;
+        }
+    }
+
+    @media (max-width: 780px) {
+        .poster-section { padding: 68px 0; }
+        .section-head {
+            text-align: left;
+            margin-bottom: 28px;
+        }
+        .section-kicker::before { display: none; }
+        .hero {
+            min-height: auto;
+            padding: 78px 0 32px;
+        }
+        .hero::before { display: none; }
+        .hero::after { display: none; }
+        .hero-poster {
+            display: flex;
+            flex-direction: column;
+            min-height: auto;
+            padding: 48px 16px 30px;
+            overflow: visible;
+            background: transparent;
+            box-shadow: none;
+        }
+        .hero-poster::before {
+            top: 92px;
+            width: 116%;
+            height: 240px;
+            opacity: 0.86;
+        }
+        .hero-poster::after {
+            top: 214px;
+            width: 122%;
+            height: 118px;
+            opacity: 0.78;
+            transform: translateX(-50%) rotate(-5deg);
+        }
+        .hero-mast {
+            position: absolute;
+            top: 20px;
+            left: 16px;
+            right: 16px;
+            display: block;
+            align-items: flex-start;
+            min-height: 44px;
+            padding: 0 0 11px;
+            border-bottom: 1px solid rgba(16,35,63,0.1);
+            color: rgba(16,35,63,0.78);
+            font-size: 10px;
+            letter-spacing: 0.03em;
+        }
+        .hero-mast::before {
+            display: none;
+        }
+        .hero-mast span { display: block; }
+        .hero-mast span:last-child {
+            margin-top: 5px;
+            text-align: left;
+        }
+        .hero-center {
+            order: 1;
+            margin-top: 0;
+            padding: 6px 2px 0;
+            text-align: center;
+        }
+        .hero-center::before {
+            top: 30px;
+            width: 116%;
+            height: 224px;
+            border-top-width: 10px;
+            border-left-width: 5px;
+            opacity: 0.76;
+        }
+        .hero-center::after {
+            top: 154px;
+            width: 114%;
+            height: 118px;
+        }
+        .hero h1 {
+            font-size: clamp(46px, 14vw, 58px);
+            line-height: 0.96;
+            white-space: normal;
+        }
+        .hero h1::before {
+            width: 108%;
+            height: 0.66em;
+        }
+        .hero h1::after {
+            bottom: -12px;
+            height: 6px;
+            width: 62%;
+        }
+        .hero-target {
+            width: auto;
+            min-height: 0;
+            margin-top: 16px;
+            margin-bottom: 0;
+            padding: 0;
+            font-size: 12px;
+        }
+        .hero-journey {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            max-width: none;
+            margin-top: 18px;
+            margin-bottom: 0;
+        }
+        .hero-journey::before {
+            left: 12%;
+            right: 12%;
+            top: 50%;
+            bottom: auto;
+            width: auto;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(198,149,49,0.78), rgba(8,166,63,0.58));
+            transform: translateY(-50%);
+        }
+        .hero-journey span {
+            min-height: 34px;
+            display: grid;
+            grid-template-columns: 1fr;
+            justify-items: center;
+            padding-right: 0;
+            font-size: 10px;
+            text-align: center;
+        }
+        .hero-journey span::before {
+            margin: 0;
+        }
+        .hero-lead {
+            margin-top: 24px;
+            font-size: 16px;
+            line-height: 1.55;
+            text-align: center;
+        }
+        .hero-note {
+            max-width: none;
+            margin-top: 14px;
+            font-size: 11px;
+            line-height: 1.7;
+            text-align: center;
+        }
+        .hero-decision-ticket {
+            gap: 14px;
+            margin-top: 24px;
+            padding: 0;
+        }
+        .hero-decision-ticket .hero-actions { margin-top: 0; }
+        .hero-reassure {
+            font-size: 14px;
+        }
+        .hero-actions {
+            margin-top: 22px;
+            align-items: stretch;
+            justify-content: center;
+        }
+        .button-primary,
+        .button-secondary { width: 100%; }
+        .intro-track {
+            grid-template-columns: 1fr;
+            margin: 0;
+            padding-left: 16px;
+            border-left: 0;
+            background: transparent;
+            box-shadow: none;
+        }
+        .intro-track::before {
+            content: "";
+            display: block;
+            position: absolute;
+            left: 16px;
+            top: 12px;
+            bottom: 14px;
+            width: 2px;
+            right: auto;
+            height: auto;
+            background: linear-gradient(180deg, rgba(198,149,49,0.72), rgba(198,149,49,0.28), rgba(8,166,63,0.34));
+            transform: none;
+        }
+        .intro-stop {
+            min-height: auto;
+            width: 100%;
+            margin-left: 0;
+            padding: 22px 8px 22px 32px;
+            background: transparent;
+            border: 0;
+            box-shadow: none;
+            transform: none;
+        }
+        .intro-stop + .intro-stop {
+            margin-top: 4px;
+        }
+        .intro-stop:nth-child(even) {
+            margin-left: 0;
+            margin-right: 0;
+            transform: none;
+        }
+        .intro-stop::before {
+            content: "";
+            display: block;
+            position: absolute;
+            left: -8px;
+            top: 29px;
+            width: 18px;
+            height: 18px;
+            border-width: 4px;
+            border-style: solid;
+            border-color: #fbf4e6;
+            border-radius: 50%;
+            background: var(--brand-gold);
+            box-shadow: 0 0 0 1px rgba(16,35,63,0.14);
+            transform: none;
+            z-index: 2;
+        }
+        .intro-stop small::before { display: none; }
+        .voucher-board {
+            min-height: 572px;
+            display: block;
+        }
+        .voucher-card {
+            position: absolute;
+            width: 88%;
+            min-height: 176px;
+            padding: 26px 24px 42px;
+        }
+        .voucher-card:nth-child(1) {
+            left: 0;
+            top: 0;
+            transform: rotate(-3.5deg) !important;
+        }
+        .voucher-card:nth-child(2) {
+            right: 0;
+            top: 150px;
+            transform: rotate(3deg) !important;
+        }
+        .voucher-card:nth-child(3) {
+            left: 7%;
+            top: 316px;
+            transform: rotate(-1.5deg) !important;
+        }
+        .voucher-caption {
+            position: absolute;
+            left: 5%;
+            right: 5%;
+            bottom: 0;
+            max-width: none;
+            padding: 14px 16px;
+            background: rgba(255,250,241,0.72);
+        }
+        .counter-window {
+            grid-template-columns: 1fr;
+            position: relative;
+            overflow: hidden;
+            border-radius: 0;
+        }
+        .counter-window::before {
+            content: "";
+            position: absolute;
+            right: -30px;
+            top: -20px;
+            width: 108px;
+            height: 112%;
+            background: rgba(241,198,94,0.82);
+            transform: skewX(-12deg);
+            pointer-events: none;
+        }
+        .counter-panel,
+        .ticket-output {
+            position: relative;
+            z-index: 1;
+            padding: 22px 22px 24px;
+        }
+        .counter-panel {
+            border-right: 0;
+            border-bottom: 1px solid rgba(255,255,255,0.14);
+        }
+        .counter-panel h3,
+        .ticket-output h3 {
+            font-size: 20px;
+        }
+        .counter-panel h3 {
+            margin-bottom: 16px;
+        }
+        .counter-group + .counter-group {
+            margin-top: 11px;
+        }
+        .counter-group {
+            display: grid;
+            grid-template-columns: 82px minmax(0, 1fr);
+            align-items: center;
+            gap: 10px;
+        }
+        .counter-group h4 {
+            margin-bottom: 0;
+            font-size: 11px;
+            line-height: 1.35;
+        }
+        .counter-panel .chip {
+            min-height: 34px;
+            padding: 0 10px;
+            font-size: 12px;
+        }
+        .counter-panel .chip-row {
+            gap: 6px;
+        }
+        .ticket-output::before {
+            display: block;
+            top: -10px;
+            left: 0;
+            right: 0;
+            bottom: auto;
+            width: auto;
+            height: 20px;
+            background: radial-gradient(circle, #10233f 0 7px, transparent 8px) repeat-x;
+            background-size: 28px 20px;
+        }
+        .output-slip {
+            min-height: 148px;
+            margin-top: 14px;
+            padding: 18px 20px;
+            transform: rotate(-1deg);
+            background-size: 100% 29px;
+        }
+        .line-draft {
+            margin-top: 12px;
+            font-size: 16px;
+            line-height: 1.62;
+        }
+        .ticket-output p {
+            margin-top: 12px;
+            line-height: 1.65;
+        }
+        .ticket-output .button-primary {
+            margin-top: 14px;
+        }
+        .route-map::before {
+            left: 50%;
+            width: 8px;
+            transform: translateX(-50%) rotate(4deg);
+        }
+        .map-stop {
+            grid-template-columns: 1fr 56px 1fr;
+            gap: 0;
+            min-height: auto;
+            margin-bottom: 8px;
+        }
+        .map-stop b,
+        .map-stop:nth-child(odd) b,
+        .map-stop:nth-child(even) b {
+            grid-column: 2;
+            width: 56px;
+            height: 56px;
+            border-width: 5px;
+            font-size: 15px;
+        }
+        .map-note,
+        .map-stop:nth-child(odd) .map-note,
+        .map-stop:nth-child(even) .map-note {
+            width: 142px;
+            padding: 18px 16px;
+            text-align: left;
+            transform: rotate(-1.3deg);
+        }
+        .map-stop:nth-child(odd) .map-note {
+            grid-column: 1;
+            justify-self: end;
+            margin-right: 8px;
+            text-align: right;
+        }
+        .map-stop:nth-child(even) .map-note {
+            grid-column: 3;
+            margin-left: 8px;
+            transform: rotate(1.3deg);
+        }
+        .map-note h3 {
+            font-size: 18px;
+        }
+        .map-note p {
+            font-size: 12px;
+        }
+        .notice-wall {
+            grid-template-columns: 1fr;
+        }
+        .notice-stack {
+            min-height: 372px;
+            display: block;
+        }
+        .notice {
+            position: absolute;
+            width: 88%;
+            padding: 22px 20px;
+        }
+        .notice:nth-child(1) {
+            left: 0;
+            top: 0;
+            transform: rotate(-2.5deg) !important;
+        }
+        .notice:nth-child(2) {
+            right: 0;
+            top: 118px;
+            transform: rotate(2deg) !important;
+        }
+        .notice:nth-child(3) {
+            left: 6%;
+            top: 242px;
+            transform: rotate(-1deg) !important;
+        }
+        .operator-pass {
+            padding: 26px;
+            transform: rotate(1deg);
+            margin-top: 8px;
+        }
+        .faq-stack .faq-item {
+            width: 96%;
+            justify-self: center;
+        }
+        .faq-stack .faq-item:nth-child(odd) {
+            transform: rotate(-1.2deg) !important;
+        }
+        .faq-stack .faq-item:nth-child(even) {
+            transform: rotate(1deg) !important;
+        }
+        .scene-card { min-height: auto; }
+        .ticket-roll::before,
+        .ticket-roll::after { left: -10px; right: -10px; }
+        .ticket-item {
+            min-height: 170px;
+            border-right: 0;
+            border-bottom: 1px dashed rgba(16,35,63,0.22);
+        }
+        .ticket-item:last-child { border-bottom: 0; }
+        .quick-controls,
+        .quick-note,
+        .trust-paper { padding: 24px; }
+        .route-line { left: 26px; }
+        .route-step {
+            grid-template-columns: 54px minmax(0, 1fr);
+            gap: 14px;
+        }
+        .route-num {
+            width: 54px;
+            height: 54px;
+            border-width: 5px;
+            font-size: 15px;
+        }
+        .route-body {
+            padding: 22px 20px;
+        }
+    }
+</style>
+<link rel="stylesheet" href="./static/design-a-image2.css?v=20260711">
+
+<main class="lp-shell">
+    <section class="poster-section hero" id="top">
+        <div class="container">
+            <img src="./static/hero-speed-star-friendly.jpg" alt="" class="hero-asset-probe" aria-hidden="true">
+            <div class="hero-poster">
+                <div class="hero-center">
+                    <h1><strong>売る前に、</strong><span>査定だけ<span class="hero-period">。</span></span></h1>
+                    <p class="hero-lead">金額を見てから決められます。</p>
+                    <div class="hero-target"><span>対象</span>全国百貨店共通商品券 専用査定</div>
+                    <div class="hero-journey" aria-label="査定までの流れ">
+                        <span>対象確認</span>
+                        <span>金額を見る</span>
+                        <span>振込完了</span>
+                    </div>
+                    <div class="hero-decision-ticket">
+                        <div class="hero-actions">
+                            <a href="https://liff.line.me/2010619666-rG02wElD" class="button-primary">LINEでまず査定</a>
+                        </div>
+                        <p class="hero-reassure">契約前ならキャンセルできます</p>
+                    </div>
+                    <p class="hero-note">査定額は額面・状態・枚数により変わります。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="poster-section tight" id="mood">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="section-kicker">最初の安心</span>
+                <h2>迷う前に、いったん金額。</h2>
+                <p>商品券を売るかどうかは、金額を見てからで大丈夫。スピードスターは、判断の前に確認できる入口です。</p>
+            </div>
+            <div class="intro-track">
+                <section class="intro-stop reveal">
+                    <small>手元で確認</small>
+                    <h3>商品券を確認する。</h3>
+                    <p>全国百貨店共通商品券なら、額面や枚数がきれいに揃っていなくてもまず査定できます。</p>
+                </section>
+                <section class="intro-stop reveal">
+                    <small>金額を見る</small>
+                    <h3>目安を先に見る。</h3>
+                    <p>お店に行く前、電話する前に、LINEで査定額の目安を確認できます。</p>
+                </section>
+                <section class="intro-stop reveal">
+                    <small>あとで決める</small>
+                    <h3>金額を見てから決める。</h3>
+                    <p>査定結果を確認して、納得できた場合だけ次へ。契約前ならキャンセルできます。</p>
+                </section>
+            </div>
+        </div>
+    </section>
+
+    <section class="poster-section" id="items">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="section-kicker">買取対象</span>
+                <h2>買取対象は、全国百貨店共通商品券。</h2>
+                <p>対象をひとつに絞ることで、迷わず査定へ進める設計にしています。金額を見てから判断できます。</p>
+            </div>
+            <div class="voucher-board">
+                <article class="voucher-card reveal">
+                    <b>全国百貨店共通商品券</b>
+                    <span>全国の百貨店で使える共通商品券が対象です。</span>
+                    <em>専用査定</em>
+                </article>
+                <article class="voucher-card reveal">
+                    <b>額面と枚数</b>
+                    <span>20枚から査定へ進めます。それ以上の枚数も確認できます。</span>
+                    <em>20枚から</em>
+                </article>
+                <article class="voucher-card reveal">
+                    <b>状態の確認</b>
+                    <span>折れ・汚れ・有効性などは査定時に確認します。</span>
+                    <em>状態確認</em>
+                </article>
+                <p class="voucher-caption">対象は全国百貨店共通商品券のみです。その他の券類・カード類は現在受け付けていません。</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="poster-section" id="quick">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="section-kicker">超簡易診断</span>
+                <h2>30秒で、超簡易診断。</h2>
+                <p>お手元の全国百貨店共通商品券について、枚数や状態から進め方の目安を確認できます。詳細な査定はLINEでご案内します。</p>
+            </div>
+            <div class="counter-window">
+                <div class="counter-panel reveal">
+                    <h3>かんたんチェック</h3>
+                    <div class="counter-group">
+                        <h4>商品券の有無</h4>
+                        <div class="chip-row" data-checker-group="holding">
+                            <button class="chip is-active" type="button" data-value="yes">手元にある</button>
+                            <button class="chip" type="button" data-value="no">手元にない</button>
+                        </div>
+                    </div>
+                    <div class="counter-group">
+                        <h4>枚数</h4>
+                        <div class="chip-row" data-checker-group="amount">
+                            <button class="chip" type="button" data-value="around10">10枚前後</button>
+                            <button class="chip is-active" type="button" data-value="20">20枚</button>
+                            <button class="chip" type="button" data-value="more">それ以上</button>
+                        </div>
+                    </div>
+                    <div class="counter-group">
+                        <h4>商品券の状態</h4>
+                        <div class="chip-row" data-checker-group="condition">
+                            <button class="chip is-active" type="button" data-value="good">良好</button>
+                            <button class="chip" type="button" data-value="damaged">汚損あり</button>
+                            <button class="chip" type="button" data-value="unsure">状態が不安</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="ticket-output reveal">
+                    <h3>診断結果</h3>
+                    <div class="output-slip">
+                        <small>超簡易診断の結果</small>
+                        <div class="line-draft" id="lineDraft">30枚以上の売却をご希望の場合、より良い買取率となる可能性がございます。詳細条件はLINEにてご確認ください。</div>
+                    </div>
+                    <p>これは目安の診断です。実際の買取可否と査定額は、額面・枚数・状態を確認したうえでLINEでご案内します。</p>
+                    <a href="https://liff.line.me/2010619666-rG02wElD" class="button-primary">LINEで詳細を確認</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="poster-section" id="flow">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="section-kicker">進み方</span>
+                <h2>スピードスターの短いルート。</h2>
+                <p>最初から長いフォームを書く必要はありません。まず査定額を見て、進めるかどうかを決められます。</p>
+            </div>
+            <div class="route-map">
+                <article class="map-stop reveal">
+                    <b>01</b>
+                    <div class="map-note">
+                        <h3>LINEで確認</h3>
+                        <p>全国百貨店共通商品券の額面・枚数・状態をLINEで確認します。</p>
+                    </div>
+                </article>
+                <article class="map-stop reveal">
+                    <b>02</b>
+                    <div class="map-note">
+                        <h3>査定額を見る</h3>
+                        <p>買取可否と査定結果をご案内します。納得できる場合だけ契約へ進みます。</p>
+                    </div>
+                </article>
+                <article class="map-stop reveal">
+                    <b>03</b>
+                    <div class="map-note">
+                        <h3>買取金額の振込と発送案内</h3>
+                        <p>契約へ進む場合、発送方法と買取金額のお振込みについてご案内します。</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="poster-section" id="trust">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="section-kicker">確認事項</span>
+                <h2>気軽な入口と、必要な確認。</h2>
+                <p>オンライン受付でも、金額の確認、本人確認、運営情報が分かるようにしています。</p>
+            </div>
+            <div class="notice-wall reveal">
+                <div class="notice-stack">
+                        <div class="notice">
+                            <b>査定だけでも大丈夫です</b>
+                            <span>査定結果を確認してから、契約へ進むかどうかを判断できます。</span>
+                        </div>
+                        <div class="notice">
+                            <b>本人確認を行います</b>
+                            <span>古物営業法に基づき、契約時には本人確認書類をご提出いただきます。</span>
+                        </div>
+                        <div class="notice">
+                            <b>買取できない場合もあります</b>
+                            <span>破損、使用済み、有効性が確認できない商品券などは、買取できない場合があります。</span>
+                        </div>
+                </div>
+                    <aside class="operator-pass">
+                        <h3>運営情報</h3>
+                        <dl>
+                            <div>
+                                <dt>サービス名</dt>
+                                <dd>スピードスター</dd>
+                            </div>
+                            <div>
+                                <dt>運営会社</dt>
+                                <dd>株式会社GroovyDays</dd>
+                            </div>
+                            <div>
+                                <dt>所在地</dt>
+                                <dd>東京都目黒区大橋2-4-8</dd>
+                            </div>
+                            <div>
+                                <dt>古物商許可</dt>
+                                <dd>東京都公安委員会 第303292220992号</dd>
+                            </div>
+                        </dl>
+                    </aside>
+            </div>
+        </div>
+    </section>
+
+    <section class="poster-section" id="faq">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="section-kicker">よくある質問</span>
+                <h2>応募前に気になるところだけ、さっと確認。</h2>
+            </div>
+            <div class="faq-list faq-stack">
+                <div class="faq-item reveal">
+                    <button class="faq-q" type="button" onclick="toggleFaq(this)"><span>査定だけでも大丈夫ですか？</span><span class="faq-state">開く</span></button>
+                    <div class="faq-a"><div class="faq-a-inner">はい。査定結果をご確認いただいたうえで、契約へ進むかどうかを判断できます。契約前であればキャンセルできます。</div></div>
+                </div>
+                <div class="faq-item reveal">
+                    <button class="faq-q" type="button" onclick="toggleFaq(this)"><span>買取対象の商品券は何ですか？</span><span class="faq-state">開く</span></button>
+                    <div class="faq-a"><div class="faq-a-inner">全国百貨店共通商品券が対象です。その他の券類・カード類は現在受け付けていません。</div></div>
+                </div>
+                <div class="faq-item reveal">
+                    <button class="faq-q" type="button" onclick="toggleFaq(this)"><span>来店や電話は必要ですか？</span><span class="faq-state">開く</span></button>
+                    <div class="faq-a"><div class="faq-a-inner">来店は不要です。査定や手続き案内はLINEで進められます。必要事項はメッセージ上で確認できます。</div></div>
+                </div>
+                <div class="faq-item reveal">
+                    <button class="faq-q" type="button" onclick="toggleFaq(this)"><span>本人確認はなぜ必要ですか？</span><span class="faq-state">開く</span></button>
+                    <div class="faq-a"><div class="faq-a-inner">古物営業法に基づく確認のためです。契約へ進む場合、本人確認書類の提出が必要です。</div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="final-cta">
+        <div class="container">
+            <div class="final-cta-inner">
+                <div>
+                    <h2>全国百貨店共通商品券、まずは査定。</h2>
+                    <p>金額を見てから決められます。査定後でも、契約前ならキャンセルできます。</p>
+                </div>
+                <a href="https://liff.line.me/2010619666-rG02wElD" class="button-primary">無料相談をはじめる</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script>
+function toggleFaq(btn){
+    const panel = btn.nextElementSibling;
+    const state = btn.querySelector('.faq-state');
+    const isOpen = panel.classList.contains('open');
+    document.querySelectorAll('.faq-a').forEach((item) => item.classList.remove('open'));
+    document.querySelectorAll('.faq-state').forEach((item) => item.textContent = '開く');
+    if (!isOpen) {
+        panel.classList.add('open');
+        if (state) state.textContent = '閉じる';
+    }
+}
+
+(function(){
+    const values = {
+        holding: 'yes',
+        amount: '20',
+        condition: 'good'
+    };
+    const draft = document.getElementById('lineDraft');
+    function renderDraft(){
+        if (!draft) return;
+        if (values.holding === 'no') {
+            draft.textContent = '商品券が手元にない場合、査定へ進めません。\n'
+                + '全国百貨店共通商品券をお手元にご用意ください。';
+            return;
+        }
+        if (values.condition === 'damaged') {
+            draft.textContent = '汚損がある商品券は買取できません。良好な保存状態の商品券のみ買取を行なっております。';
+            return;
+        }
+        if (values.condition === 'unsure') {
+            draft.textContent = '商品券の保存状態にご不安がある場合、LINEにてご確認をお願いいたします。';
+            return;
+        }
+        if (values.amount === 'around10') {
+            draft.textContent = '商品券の数が少ないため、買取が難しい場合がございます。詳細はLINEにてご確認ください。';
+            return;
+        }
+        if (values.amount === '20') {
+            draft.textContent = '30枚以上の売却をご希望の場合、より良い買取率となる可能性がございます。詳細条件はLINEにてご確認ください。';
+            return;
+        }
+        draft.textContent = 'スピードスターの買取条件を満たしております。買取金額などの詳細条件はLINEにてご確認ください。';
+    }
+    document.querySelectorAll('[data-checker-group]').forEach((group) => {
+        group.addEventListener('click', (event) => {
+            const button = event.target.closest('.chip');
+            if (!button) return;
+            group.querySelectorAll('.chip').forEach((chip) => chip.classList.remove('is-active'));
+            button.classList.add('is-active');
+            values[group.dataset.checkerGroup] = button.dataset.value;
+            renderDraft();
+        });
+    });
+
+    const targets = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+        targets.forEach((item) => item.classList.add('is-visible'));
+        return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12 });
+    targets.forEach((item) => observer.observe(item));
+})();
+</script>
+
+
+<footer>
+    <div class="container">
+        <div class="footer-inner">
+            <div class="footer-logo">
+                <img src="./static/logo-design-a.png" alt="スピードスター" style="height:32px;max-width:190px;object-fit:contain;">
+            </div>
+            <div class="footer-links">
+                <a href="/privacy">プライバシーポリシー</a>
+                <a href="/terms">利用規約</a>
+                <a href="/company">会社概要</a>
+                <a href="/tokushoho">特定商取引法に基づく表記</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+
+
+<div class="mob-cta">
+    <a href="https://liff.line.me/2010619666-rG02wElD">
+        LINEで無料査定
+    </a>
+</div>
+
+
+<script>
+(function(){
+    var p = new URLSearchParams(window.location.search);
+    var s = p.get('utm_source');
+    if (s) {
+        sessionStorage.setItem('utm_source', s);
+        document.cookie = 'utm_source=' + encodeURIComponent(s) + '; path=/; max-age=2592000; SameSite=None; Secure';
+        document.querySelectorAll('a[href*="liff.line.me"], a[href*="line.me"]').forEach(function(a){
+            var url = new URL(a.href);
+            url.searchParams.set('utm_source', s);
+            a.href = url.toString();
+        });
+    }
+})();
+</script>
+</body>
+</html>
